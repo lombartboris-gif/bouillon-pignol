@@ -9,6 +9,8 @@ if (burger && nav && backdrop) {
     nav.classList.toggle("is-open", open);
     backdrop.classList.toggle("is-visible", open);
     document.body.classList.toggle("nav-open", open);
+    const mobileCta = document.querySelector(".mobile-cta");
+    if (mobileCta) mobileCta.setAttribute("aria-hidden", open ? "true" : "false");
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
     if (open) nav.querySelector("a").focus({ preventScroll: true });
