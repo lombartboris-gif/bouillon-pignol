@@ -3,23 +3,25 @@ const burger = document.querySelector(".burger");
 const nav = document.getElementById("nav");
 const backdrop = document.querySelector(".nav-backdrop");
 const mobileQuery = window.matchMedia("(max-width: 960px)");
-const isOpen = () => nav.classList.contains("is-open");
-const toggleNav = (open, { restoreFocus = false } = {}) => {
-  nav.classList.toggle("is-open", open);
-  backdrop.classList.toggle("is-visible", open);
-  document.body.classList.toggle("nav-open", open);
-  burger.setAttribute("aria-expanded", String(open));
-  burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-  if (open) nav.querySelector("a").focus({ preventScroll: true });
-  else if (restoreFocus) burger.focus({ preventScroll: true });
-};
-burger.addEventListener("click", () => toggleNav(!isOpen()));
-backdrop.addEventListener("click", () => toggleNav(false));
-nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { if (isOpen()) toggleNav(false); }));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && isOpen()) toggleNav(false, { restoreFocus: true });
-});
-mobileQuery.addEventListener("change", (e) => { if (!e.matches && isOpen()) toggleNav(false); });
+if (burger && nav && backdrop) {
+  const isOpen = () => nav.classList.contains("is-open");
+  const toggleNav = (open, { restoreFocus = false } = {}) => {
+    nav.classList.toggle("is-open", open);
+    backdrop.classList.toggle("is-visible", open);
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    if (open) nav.querySelector("a").focus({ preventScroll: true });
+    else if (restoreFocus) burger.focus({ preventScroll: true });
+  };
+  burger.addEventListener("click", () => toggleNav(!isOpen()));
+  backdrop.addEventListener("click", () => toggleNav(false));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { if (isOpen()) toggleNav(false); }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) toggleNav(false, { restoreFocus: true });
+  });
+  mobileQuery.addEventListener("change", (e) => { if (!e.matches && isOpen()) toggleNav(false); });
+}
 
 // Menu tabs
 const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -58,4 +60,5 @@ if ("IntersectionObserver" in window) {
   revealTargets.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
