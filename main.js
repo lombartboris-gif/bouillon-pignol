@@ -48,7 +48,7 @@ tabs.forEach((tab, i) => {
 
 // Reveal on scroll
 const revealTargets = document.querySelectorAll(
-  ".intro, .booking__card, .menu__board, .hours__body, .value, .g, .private__body, .infos__body"
+  ".intro, .booking__card, .menu__board, .reviews__inner, .hours__body, .value, .g, .private__body, .infos__body"
 );
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
